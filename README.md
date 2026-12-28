@@ -1,73 +1,39 @@
-# CyberFlap 🚀
+# CyberFlap
 
-A modern, customizable Flappy Bird game built with vanilla HTML, CSS, and JavaScript. No frameworks, no dependencies — just open `index.html` and play.
+A one-button flying game. Slip through the gates, collect energy cells, and watch the light change as you go further.
 
-![Theme](https://img.shields.io/badge/theme-dark_neon-ff007f)
-![Built With](https://img.shields.io/badge/built_with-vanilla_JS-f7df1e)
+**Play it:** https://murali-lns.github.io/cyberflap-game/
 
-## 🎮 Play
+![CyberFlap home screen](docs/home.png)
 
-Open `index.html` in any browser. No server needed.
+## How to play
 
-```
-Controls:
-  Space / Click / Tap     → Flap / Jump
-  P                       → Pause / Resume
-```
+| Input | Action |
+|---|---|
+| Space, click or tap | Flap |
+| P or Esc | Pause and resume |
 
-## ✨ Features
+- Each gate is worth one point. The game slowly gets faster and tighter.
+- After 12 gates, some gates start to move. They carry small arrows.
+- Six energy cells give you a shield that survives one crash.
+- Pick a bird and a world on the home screen. Flight settings has Easy, Medium, Hard, and sliders for your own rules. Custom runs do not count as a best score.
 
-- **3 Visual Themes** — Cyberpunk Neon, Retro 8-Bit, Forest Zen
-- **4 Bird Skins** — Neon Orb, Retro Bird, Rocket Ship, Vampire Bat
-- **Custom Physics** — Adjust gravity, jump strength, pipe speed, and gap in real-time
-- **Web Audio Synthesis** — All sounds generated programmatically (no audio files needed)
-- **Parallax Backgrounds** — Multi-layer scrolling environments per theme
-- **Particle Systems** — Trail effects, explosion debris, score sparkles
-- **Achievement System** — Unlock badges as you play (persisted via localStorage)
-- **Stats & Telemetry** — Track total games, pipes cleared, jumps, high scores
-- **Responsive Canvas** — Scales to fit your screen
+## Run it
 
-## 🛠 How It Was Built
+Open `index.html` in a browser. There is nothing to install or build.
 
-| Layer | Technology |
-|-------|-----------|
-| **Architecture** | Designed by **Jarvis** (Hermes AI agent) — task orchestration, bug fixing, code review |
-| **Code Generation** | Built by **Antigravity CLI** (Gemini 3.5 Flash) — HTML structure, CSS theming, JS game engine, audio synthesis |
-| **Review** | Reviewed by **Jarvis** — fixed Canvas CSS variable bug that broke the game loop |
-| **Stack** | Pure HTML5 + CSS3 + JavaScript Canvas 2D — zero dependencies, zero frameworks |
+## How it is made
 
-### The Stack
+Plain HTML, CSS and JavaScript. All art is drawn in code on a canvas and all sound is made with Web Audio.
 
-- **HTML5** — Semantic structure with game overlays, sidebar panels, and responsive layout
-- **CSS3** — Custom properties for theming, glassmorphism cards, CSS grid/flexbox layout
-- **JavaScript Canvas 2D** — Game loop via `requestAnimationFrame`, collision detection, particle physics
-- **Web Audio API** — Procedural sound synthesis (oscillators, gain envelopes, frequency sweeps)
+| File | What it does |
+|---|---|
+| `js/worlds.js` | The three worlds: colours, scenery, gates |
+| `js/birds.js` | The four flyers |
+| `js/audio.js` | Sound effects and music |
+| `js/game.js` | Rules, movement and drawing |
+| `js/ui.js` | Screens, input, settings and saved scores |
 
-No build tools, no package managers, no external libraries. One folder, three files, ready to play.
+Rules run 120 times a second whatever the screen's refresh rate, so the game plays at the same speed on every device. Scores stay in your browser.
 
-## 📁 Files
-
-| File | Lines | Size | Purpose |
-|------|-------|------|---------|
-| `index.html` | 314 | 14 KB | Structure: sidebar config, canvas container, overlays, stats panel |
-| `styles.css` | 954 | 20 KB | Theming: 3 themes, responsive layout, glassmorphism, animations |
-| `app.js` | 1228 | 36 KB | Engine: game loop, physics, rendering, audio, achievements, telemetry |
-
-## 🚀 Run It
-
-```bash
-# Direct open
-open index.html
-
-# Or serve locally
-python3 -m http.server 8080
-# → http://localhost:8080
-```
-
-## 📸 Preview
-
-CyberFlap features a dark neon aesthetic with real-time physics customization, parallax scrolling backgrounds, and a full achievement system — all in a single HTML file.
-
----
-
-*Built by agy (Gemini 3.5 Flash) + Jarvis (Hermes AI) — June 2026*
+Fonts: Dela Gothic One, Chakra Petch and Press Start 2P, all under the SIL Open Font License.
